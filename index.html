@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14213d">
+<title>Band Tunes</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Band Tunes">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <h1>Band Tunes</h1>
+  <button id="manageBtn" class="icon-btn" aria-label="Sections and backup">Manage</button>
+</header>
+
+<div class="search-wrap">
+  <input id="search" type="search" placeholder="Search by title, number or key" autocomplete="off">
+</div>
+
+<nav id="chips" class="chips" aria-label="Sections"></nav>
+
+<main>
+  <p id="count" class="count"></p>
+  <ul id="list" class="list"></ul>
+  <p id="empty" class="empty" hidden>No tunes here yet. Tap "Add tune" to enter one from the tunebook.</p>
+</main>
+
+<button id="addBtn" class="fab">Add tune</button>
+
+<dialog id="tuneDialog">
+  <form id="tuneForm" method="dialog">
+    <h2 id="tuneHeading">Add tune</h2>
+
+    <label>Title
+      <input id="fTitle" required maxlength="120">
+    </label>
+
+    <label>Section
+      <select id="fSection"></select>
+    </label>
+
+    <div class="row">
+      <label>Tunebook
+        <input id="fBook" maxlength="80" placeholder="Book name">
+      </label>
+      <label>Tune number
+        <input id="fNumber" maxlength="20" inputmode="text">
+      </label>
+    </div>
+
+    <div class="row">
+      <label>Key
+        <input id="fKey" maxlength="20" placeholder="F major">
+      </label>
+      <label>Time signature
+        <input id="fTime" maxlength="10" placeholder="4/4">
+      </label>
+    </div>
+
+    <label>Notes for the band
+      <textarea id="fNotes" rows="4" placeholder="Tempo, repeats, who plays what"></textarea>
+    </label>
+
+    <div class="actions">
+      <button type="button" id="deleteTune" class="danger" hidden>Delete</button>
+      <span class="spacer"></span>
+      <button type="button" id="cancelTune">Cancel</button>
+      <button type="submit" class="primary">Save tune</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="manageDialog">
+  <h2>Sections</h2>
+  <ul id="sectionList" class="section-list"></ul>
+
+  <form id="sectionForm" class="row add-section">
+    <input id="newSection" maxlength="40" placeholder="New section name" required>
+    <button type="submit" class="primary">Add</button>
+  </form>
+
+  <h2>Install</h2>
+  <p class="hint" id="installHint">To install on iPhone, tap Share, then Add to Home Screen.</p>
+  <div class="actions wrap">
+    <button type="button" id="installBtn" class="primary" hidden>Install app</button>
+  </div>
+
+  <h2>Backup</h2>
+  <p class="hint">Your tunes are saved in this browser on this phone. Export a copy now and then so you never lose them.</p>
+  <div class="actions wrap">
+    <button type="button" id="exportBtn">Export backup</button>
+    <button type="button" id="importBtn">Import backup</button>
+    <input id="importFile" type="file" accept="application/json" hidden>
+  </div>
+
+  <div class="actions">
+    <span class="spacer"></span>
+    <button type="button" id="closeManage" class="primary">Done</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
